@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Главная{% endblock %}
+{% block content %}
+<h1>Факультативные занятия</h1>
+<p>Выберите дополнительные дисциплины, которые хотите изучать.</p>
+<a class="button" href="{{ url_for('application') }}">Оставить заявку</a>
+
+<h2>Популярность дисциплин</h2>
+<table>
+    <tr><th>Дисциплина</th><th>Количество желающих</th></tr>
+    {% for item in statistics %}
+    <tr>
+        <td>{{ item.name }}</td>
+        <td>{{ item.count }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

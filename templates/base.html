@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Факультатив{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <a href="{{ url_for('index') }}">Факультатив</a>
+        <nav>
+            <a href="{{ url_for('index') }}">Главная</a>
+            <a href="{{ url_for('application') }}">Подать заявку</a>
+            {% if session.get('admin') %}
+                <a href="{{ url_for('admin_panel') }}">Администрирование</a>
+                <a href="{{ url_for('admin_logout') }}">Выйти</a>
+            {% else %}
+                <a href="{{ url_for('admin_login') }}">Вход</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <p class="message {{ category }}">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>Планирование факультативных учебных дисциплин</footer>
+</body>
+</html>

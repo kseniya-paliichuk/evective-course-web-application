@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Администрирование{% endblock %}
+{% block content %}
+<h1>Панель администратора</h1>
+
+<h2>Популярность факультативов</h2>
+<table>
+    <tr><th>Дисциплина</th><th>Желающих</th><th></th></tr>
+    {% for item in statistics %}
+    <tr>
+        <td>{{ item.name }}</td>
+        <td>{{ item.count }}</td>
+        <td><a href="{{ url_for('discipline_page', discipline_id=item.id) }}">Открыть список</a></td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h2>Студенты</h2>
+<form method="get">
+    <input type="text" name="search" value="{{ search }}" placeholder="Ф.И.О. или группа">
+    <button type="submit">Найти</button>
+    <a href="{{ url_for('admin_panel') }}">Сбросить</a>
+</form>
+
+{% if students %}
+<table>
+    <tr><th>Ф.И.О.</th><th>Группа</th><th>Средний балл</th><th>Действия</th></tr>
+    {% for student in students %}
+    <tr>
+        <td>{{ student.full_name }}</td>
+        <td>{{ student.group_name }}</td>
+        <td>{{ "%.2f"|format(student.average_grade) }}</td>
+        <td>
+            <a href="{{ url_for('edit_student', student_id=student.id) }}">Изменить</a>
+            |
+            <a href="{{ url_for('delete_student', student_id=student.id) }}">Удалить</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>Студенты не найдены.</p>
+{% endif %}
+{% endblock %}

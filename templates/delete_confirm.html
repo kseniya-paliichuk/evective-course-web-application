@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Удаление записи{% endblock %}
+{% block content %}
+<h1>Подтверждение удаления</h1>
+<p>Вы действительно хотите удалить запись студента {{ student.full_name }}?</p>
+<form method="post">
+    <button type="submit" class="delete-button">Да, удалить</button>
+    <a href="{{ url_for('admin_panel') }}">Нет, вернуться назад</a>
+</form>
+{% endblock %}

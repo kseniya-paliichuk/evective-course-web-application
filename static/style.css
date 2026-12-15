@@ -1,0 +1,124 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7f5;
+    color: #333;
+    margin: 0;
+}
+
+header {
+    background: #dfeae2;
+    padding: 18px 30px;
+}
+
+header > a {
+    color: #315b43;
+    font-size: 22px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+nav {
+    float: right;
+}
+
+nav a {
+    margin-left: 15px;
+    color: #315b43;
+    text-decoration: none;
+}
+
+main {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 20px;
+    min-height: 70vh;
+}
+
+h1, h2 {
+    color: #315b43;
+}
+
+form {
+    max-width: 450px;
+}
+
+form label {
+    display: block;
+    margin: 14px 0;
+}
+
+input[type="text"], input[type="number"], input[type="password"] {
+    display: block;
+    width: 100%;
+    padding: 9px;
+    margin-top: 5px;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+}
+
+.choice input {
+    display: inline;
+    width: auto;
+}
+
+button, .button {
+    display: inline-block;
+    padding: 9px 15px;
+    background: #527b60;
+    color: white;
+    border: 0;
+    border-radius: 4px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.delete-button {
+    background: #a64b43;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    margin: 18px 0;
+}
+
+th, td {
+    border: 1px solid #d5ddd7;
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background: #e5eee7;
+}
+
+.message {
+    padding: 10px;
+    border-radius: 4px;
+}
+
+.success {
+    background: #dff0e2;
+}
+
+.error {
+    background: #f5dddd;
+}
+
+footer {
+    text-align: center;
+    color: #777;
+    padding: 18px;
+}
+
+@media (max-width: 650px) {
+    nav {
+        float: none;
+        margin-top: 12px;
+    }
+
+    nav a {
+        margin: 0 10px 0 0;
+    }
+}

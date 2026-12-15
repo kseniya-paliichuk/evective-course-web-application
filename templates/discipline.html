@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ discipline.name }}{% endblock %}
+{% block content %}
+<h1>{{ discipline.name }}</h1>
+<p>Всего желающих: <strong>{{ total_count }}</strong></p>
+
+{% if total_count > 15 %}
+<p>Желающих больше 15. Ниже показаны 15 студентов с наиболее высокими баллами.</p>
+{% else %}
+<p>Желающих не больше 15. В список включены все студенты.</p>
+{% endif %}
+
+<table>
+    <tr><th>№</th><th>Ф.И.О.</th><th>Группа</th><th>Средний балл</th></tr>
+    {% for student in selected_students %}
+    <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ student.full_name }}</td>
+        <td>{{ student.group_name }}</td>
+        <td>{{ "%.2f"|format(student.average_grade) }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<a href="{{ url_for('admin_panel') }}">Назад</a>
+{% endblock %}
